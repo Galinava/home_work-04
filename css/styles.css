@@ -37,9 +37,6 @@
 	padding-right: 15px;
 	margin-left: auto;
 	margin-right: auto;
-	
-	outline: 2px solid red;
-	outline-offset: -2px;
 }
 
 .section {
@@ -152,7 +149,14 @@ img {
 	text-align: center;
 	padding-top: 188px;
 	padding-bottom: 188px;
+	max-width: 1440px;
+	margin-left: auto;
+	margin-right: auto;
 	background-color: var(--navy-blue);
+	background-image: linear-gradient(var(--grey)), url(../images/hero/hero.jpg);
+	background-repeat: no-repeat;
+	background-position: center;
+	background-size: cover;
 }
 
 .hero-title {
@@ -180,6 +184,16 @@ img {
 	--items: 4;
 }
 
+.features-icon-container {
+	display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 112px;
+	margin-bottom: 8px;
+	border-radius: 4px;
+	background-color: var(--cloud);
+}
+
 .features-title {
 	margin-top: 0;
 	margin-bottom: 8px;
@@ -196,8 +210,9 @@ img {
 
 /* What are we doing styles */
 .wedoing-list {
-	display: flex;
+	--items: 3;
 }
+
 .wedoing-title {
 	margin-top: 0;
 	margin-bottom: 72px;
@@ -212,6 +227,7 @@ img {
 .team {
 	background-color: var(--cloud);
 }
+
 .team-title {
 	margin-top: 0;
 	margin-bottom: 72px;
@@ -226,14 +242,17 @@ img {
 	--items: 4;
 }
 
-.team-wrapper {
+.team-item {
 	border-radius: 0 0 4px 4px;
-	padding: 32px 16px;
 	box-shadow: 0 2px 1px 0 rgba(46, 47, 66, 0.08), 0 1px 1px 0 rgba(46, 47, 66, 0.16), 0 1px 6px 0 rgba(46, 47, 66, 0.08);
 	background-color: var(--white);
 }
 
-.team-title-userpic {
+.team-wrapper {
+	padding: 32px 16px;
+}
+
+.team-name {
 	margin-top: 0;
 	margin-bottom: 8px;
 	font-weight: 500;
@@ -243,11 +262,76 @@ img {
 	color: var(--navy-blue);
 }
 
-.team-desc {
+.team-position {
 	margin-top: 0;
-	margin-bottom: 0;
+	margin-bottom: 8px;
 	text-align: center;
 	color: var(--slate);
+}
+
+.socials {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 24px;
+}
+
+.socials-link {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 40px;
+	height: 40px;
+	color: var(--white);
+	background-color: var(--iris);
+	border-radius: 50%;
+}
+
+.socials-link:hover,
+.socials-link:focus {
+	background-color: var(--ocean);
+}
+
+.socials-icon {
+	fill: currentColor;
+}
+
+/* Customers styles */
+.customers-title {
+	margin-top: 0;
+	margin-bottom: 72px;
+	font-size: 36px;
+	line-height: calc(40 / 36);
+	text-transform: capitalize;
+	text-align: center;
+	color: var(--navy-blue);
+}
+
+.customers-list {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 24px;
+}
+
+.customers-link {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 168px;
+	height: 88px;
+	border: 1px solid var(--light-slate);
+	border-radius: 4px;
+	color: var(--light-slate);
+}
+
+.customers-link:hover,
+.customers-link:focus {
+	border-color: var(--ocean);
+	color: var(--ocean);
+}
+
+.customers-icon {
+	fill: currentColor;
 }
 
 /* Footer styles */
@@ -258,12 +342,12 @@ img {
 }
 
 .footer-container {
-	width: 264px;
+	display: flex;
+	align-items: baseline;
 }
 
-.footer-logo {
-	display: inline-block;
-	margin-bottom: 16px;
+.footer-left-container {
+	margin-right: 120px;
 }
 
 .footer-logo-accent {
@@ -271,12 +355,46 @@ img {
 }
 
 .footer-desc {
-	margin-top: 0;
+	margin-top: 16px;
 	margin-bottom: 0;
+	max-width: 264px;
 	color: var(--cloud);
 }
 
+.social-desc {
+	margin-top: 0;
+	margin-bottom: 16px;
+	font-weight: 500;
+	color: var(--white);
+}
+
+.social-list-footer {
+	display: flex;
+	gap: 16px;
+}
+
+.social-link-footer {
+	width: 40px;
+	height: 40px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	border-radius: 50%;
+	background-color: var(--iris);
+}
+
+.social-link-footer:hover,
+.social-link-footer:focus {
+	background-color: var(--green);
+}
+
+.social-icon-footer {
+	fill: var(--cloud);
+}
+
 /* Portfolio */
+
+/* Filters */
 .section-top {
 	padding-top: 96px;
 }
@@ -302,10 +420,23 @@ img {
 .filters-button:focus {
 	color: var(--white);
 	background-color: var(--ocean);
+	box-shadow: 0 2px 2px 0 rgba(0, 0, 0, 0.12), 0 2px 1px 0 rgba(0, 0, 0, 0.08), 0 3px 1px 0 rgba(0, 0, 0, 0.1);
 }
 
-.filters .filters-card {
-	row-gap: 48px;
+	/* Card */
+	.filters-card.card-set {
+	gap: 48px 24px;
+}
+
+.filters-card-link {
+	display: block;
+	border: 1px solid transparent;
+}
+
+.filters-card-link:hover,
+.filters-card-link:focus {
+	border-color: var(--cloud);
+	box-shadow: 0 2px 1px 0 rgba(46, 47, 66, 0.08), 0 1px 1px 0 rgba(46, 47, 66, 0.16), 0 1px 6px 0 rgba(46, 47, 66, 0.08);
 }
 
 .card-wrapper {
@@ -329,7 +460,6 @@ img {
 	margin-bottom: 0;
 }
 
-	/* Card */
 .card-set {
 	display: flex;
 	flex-wrap: wrap;
